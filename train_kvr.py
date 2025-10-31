@@ -579,6 +579,7 @@ def train_and_eval(args):
                     ok = (pred[mask] == y[mask]).all().item()
                     em_hits += ok; total += 1
                     char_hit += (pred[mask] == y[mask]).sum().item()
+                    char_tot += mask.sum().item()
                     part_acc = (pred[mask] == y[mask]).float().mean().item()
                 else:
                     ok, part_acc = 0, 0.0
